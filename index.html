@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Subuu Valentine Special</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+         :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #c9184a;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: url('https://www.dropbox.com/scl/fi/5xsyjkefpln7kcizte4wi/4807857.jpg?rlkey=uanarxcsgv3g7og901j9paan0&st=5dba7tg2&dl=1') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Glass Container - Main Box */
+        
+        .glass-container {
+            background: var(--glass-bg);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            width: 95%;
+            max-width: 400px;
+            height: auto;
+            max-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px 10px;
+            box-sizing: border-box;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #fff;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin: 0 0 10px 0;
+            text-align: center;
+        }
+        /* Rectangular Grid Container (No Heart Shape) */
+        
+        .game-grid-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+        /* 3 columns grid for 15 boxes (3x5) */
+        
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: fit-content;
+        }
+        /* Box Styling */
+        
+        .gift-box {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2), inset 0 -2px 5px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+        
+        .gift-box i {
+            font-size: 28px;
+            color: #d81b60;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1));
+        }
+        
+        .gift-box:active {
+            transform: scale(0.95);
+        }
+        /* Opened State */
+        
+        .gift-box.opened {
+            background: #fff;
+            transform: scale(1);
+            cursor: default;
+            box-shadow: none;
+            border: 2px dashed #ff4d6d;
+        }
+        
+        .gift-box.opened i {
+            display: none;
+        }
+        
+        .prize-text {
+            font-size: 14px;
+            font-weight: bold;
+            color: #d00000;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .gift-box.opened .prize-text {
+            opacity: 1;
+        }
+        /* Modal Styles */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 80%;
+            max-width: 300px;
+            animation: popIn 0.5s;
+            border: 4px solid var(--primary-color);
+        }
+        
+        @keyframes popIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 0;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        input[type="password"] {
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            width: 100%;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        #confetti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.dropbox.com/scl/fi/w3szpkhhz98oj9lpd8ip4/Ethereal-Txmy.mp3?rlkey=tvfcj1vhthx5r5cqcw7qauxeu&st=fifacr5e&dl=1" type="audio/mpeg">
+    </audio>
+
+    <div id="login-modal" class="modal" style="display: flex;">
+        <div class="modal-content">
+            <h2 style="color: var(--secondary-color); margin-top:0;">SUBUU Login</h2>
+            <p style="color:#666; margin-bottom:15px;">Enter password to unlock</p>
+            <input type="password" id="password-input" placeholder="Password">
+            <button class="btn" onclick="handleLogin()">Login</button>
+            <p id="login-error" style="color:red; font-size:12px; margin-top:10px;"></p>
+            <p id="loading-msg" style="color:#333; display:none; font-size:12px; margin-top:10px;">
+                <i class="fas fa-spinner fa-spin"></i> Verifying Location...
+            </p>
+        </div>
+    </div>
+
+    <div id="prize-modal" class="modal">
+        <canvas id="confetti-canvas"></canvas>
+        <div class="modal-content">
+            <h2 style="color: var(--secondary-color);">Congratulations!</h2>
+            <img src="https://cdn-icons-png.flaticon.com/512/3503/3503163.png" width="80" alt="Gift">
+            <p style="font-size: 18px; margin: 15px 0;">You won:</p>
+            <h1 id="prize-amount" style="color: #d00000; font-family: 'Poppins'; font-size: 2rem;">0 UNITS</h1>
+            <a href="https://t.me/Subuubet" class="btn">
+                <i class="fab fa-telegram-plane"></i> ထုတ်ယူရန် (Claim)
+            </a>
+        </div>
+    </div>
+
+    <div class="glass-container">
+        <h1>Happy Valentine's Day</h1>
+        <p style="color: #fff; margin-bottom: 20px; font-weight:600;"> BOX တစ်ခုသာ ရွေးချယ်ပေးပါရှင့်!</p>
+
+        <div class="game-grid-container">
+            <div class="gift-grid" id="box-container">
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // --- 1. FIREBASE CONFIGURATION ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyCylaQn1w7HW3CJ0As6A0kZa8Aj42RrE6c",
+            authDomain: "val-subuu.firebaseapp.com",
+            projectId: "val-subuu",
+            storageBucket: "val-subuu.firebasestorage.app",
+            messagingSenderId: "42493470504",
+            appId: "1:42493470504:web:4a70f8a196da1a4320d21d",
+            measurementId: "G-GYHS4WELKT"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // --- 2. GAME VARIABLES ---
+        const password = "SUBUU";
+        const container = document.getElementById('box-container');
+        let hasPlayed = localStorage.getItem('subuu_played');
+
+        // --- 3. GENERATE 15 BOXES ---
+        // Changed loop to 15
+        for (let i = 0; i < 15; i++) {
+            let box = document.createElement('div');
+            box.className = 'gift-box';
+            box.innerHTML = `<i class="fas fa-gift"></i><span class="prize-text"></span>`;
+            box.onclick = () => openBox(box);
+            container.appendChild(box);
+        }
+
+        // --- 4. LOGIN LOGIC ---
+        async function handleLogin() {
+            const input = document.getElementById('password-input').value;
+            const errorMsg = document.getElementById('login-error');
+            const loadingMsg = document.getElementById('loading-msg');
+            const btn = document.querySelector('#login-modal button');
+
+            if (input !== password) {
+                errorMsg.innerText = "Incorrect Password!";
+                return;
+            }
+
+            errorMsg.innerText = "";
+            loadingMsg.style.display = "block";
+            btn.disabled = true;
+            btn.style.opacity = "0.5";
+
+            try {
+                // Get IP
+                const ipRes = await fetch('https://api.ipify.org?format=json');
+                const ipData = await ipRes.json();
+
+                // Get Geolocation
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            saveToFirebase(ipData.ip, navigator.userAgent, position.coords);
+                        },
+                        (error) => {
+                            saveToFirebase(ipData.ip, navigator.userAgent, {
+                                latitude: 0,
+                                longitude: 0
+                            });
+                        }
+                    );
+                } else {
+                    saveToFirebase(ipData.ip, navigator.userAgent, {
+                        latitude: 0,
+                        longitude: 0
+                    });
+                }
+
+            } catch (err) {
+                console.error(err);
+                saveToFirebase('Unknown', navigator.userAgent, {
+                    latitude: 0,
+                    longitude: 0
+                });
+            }
+        }
+
+        function saveToFirebase(ip, device, coords) {
+            const userData = {
+                ip: ip,
+                device: device,
+                location: {
+                    lat: coords.latitude,
+                    lng: coords.longitude
+                },
+                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                status: 'Login Success'
+            };
+
+            db.collection("user_logs").add(userData)
+                .then(() => {
+                    document.getElementById('login-modal').style.display = 'none';
+                    document.getElementById('bg-music').play().catch(e => console.log("Auto-play prevented"));
+
+                    if (hasPlayed) {
+                        alert("You have already played!");
+                        showPrize(localStorage.getItem('subuu_prize'));
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error:", error);
+                    document.getElementById('login-modal').style.display = 'none';
+                });
+        }
+
+        // --- 5. GAMEPLAY LOGIC ---
+        function openBox(element) {
+            if (hasPlayed) {
+                return;
+            }
+
+            hasPlayed = true;
+            localStorage.setItem('subuu_played', 'true');
+
+            // Probability: 20k(5%), 15k(35%), 10k(60%)
+            const rand = Math.random() * 100;
+            let prize = 0;
+
+            if (rand < 5) prize = 20000;
+            else if (rand < 40) prize = 15000;
+            else prize = 10000;
+
+            localStorage.setItem('subuu_prize', prize);
+
+            // Animate Opening
+            element.classList.add('opened');
+            element.querySelector('.prize-text').innerText = (prize / 1000) + "k";
+
+            // Show Popup after delay
+            setTimeout(() => {
+                showPrize(prize);
+            }, 600);
+        }
+
+        function showPrize(amount) {
+            document.getElementById('prize-amount').innerText = parseInt(amount).toLocaleString() + " UNITS";
+            document.getElementById('prize-modal').style.display = 'flex';
+
+            // Confetti
+            var duration = 3000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: {
+                        x: 0
+                    },
+                    colors: ['#ff4d6d', '#fff', '#ffd700']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: {
+                        x: 1
+                    },
+                    colors: ['#ff4d6d', '#fff', '#ffd700']
+                });
+
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+    </script>
+</body>
+
+</html>
